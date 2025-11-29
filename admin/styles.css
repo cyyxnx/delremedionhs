@@ -1,0 +1,235 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Use a standard, clean system font */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+    /* Define simple variables for easy color changes later */
+    --color-primary: #333; /* Dark text/headers */
+    --color-secondary: #555; /* Secondary text/subtitles */
+    --color-background-light: #f4f4f4; /* Main background */
+    --color-background-white: #ffffff; /* Card/Container background */
+    --color-border: #ddd; /* Light borders */
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    
+    /* Action Colors (Simple Black/White Theme) */
+    --color-btn-primary: #333; /* Used for Add/Submit */
+    --color-btn-warning: #555; /* Used for Edit */
+    --color-btn-danger: #cc0000; /* Used for Delete */
+}
+
+body {
+    background-color: var(--color-background-light);
+    color: var(--color-primary);
+    line-height: 1.6;
+}
+
+/* --- Layout & Structure --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h2 {
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--color-border);
+    font-weight: 600;
+}
+
+/* --- Card Styles (For Dashboard and Student Forms/Tables) --- */
+.card {
+    background-color: var(--color-background-white);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--color-shadow);
+    margin-bottom: 25px; /* Spacing between cards/sections */
+}
+
+.card-header {
+    background-color: var(--color-background-light);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* --- Dashboard Grid Specific (Reused from previous response) --- */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.dashboard .card {
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px var(--color-shadow);
+}
+
+.dashboard .card h3 {
+    color: var(--color-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dashboard .card p {
+    color: var(--color-primary);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* --- Form and Input Styles (Applicable to Students.php) --- */
+.row {
+    display: flex;
+    gap: 15px; /* Space between columns in a row */
+}
+
+.col {
+    flex: 1; /* Makes columns take equal width */
+}
+
+.mb-2 {
+    margin-bottom: 15px; /* Space for elements not in a row */
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 1rem;
+    color: var(--color-primary);
+    background-color: var(--color-background-white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+    outline: none;
+}
+
+/* --- Table Styles (Applicable to Students.php) --- */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.table th, .table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.table th {
+    background-color: var(--color-background-light);
+    color: var(--color-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Subtle striping for readability */
+}
+
+/* --- Button Styles --- */
+.btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none; /* For anchor tags used as buttons */
+    display: inline-block;
+    transition: background-color 0.2s, opacity 0.2s;
+    margin-right: 5px; /* Spacing between action buttons */
+}
+
+/* Primary Button (Add Student/Submit) */
+.btn-primary {
+    background-color: var(--color-btn-primary);
+    color: var(--color-background-white);
+}
+
+.btn-primary:hover {
+    background-color: #222;
+}
+
+/* Warning Button (Edit) */
+.btn-warning {
+    background-color: var(--color-btn-warning);
+    color: var(--color-background-white);
+}
+
+.btn-warning:hover {
+    background-color: #444;
+}
+
+/* Danger Button (Delete) */
+.btn-danger {
+    background-color: var(--color-btn-danger);
+    color: var(--color-background-white);
+}
+
+.btn-danger:hover {
+    background-color: #a00000;
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+/* --- Placeholder Styles for Included Files --- */
+/* Basic Navbar Style */
+nav.navbar {
+    background-color: var(--color-primary); /* Black-ish background */
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    border-radius: 0;
+}
+
+nav.navbar a {
+    color: var(--color-background-light);
+    text-decoration: none;
+    margin-right: 15px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+nav.navbar a:hover {
+    color: var(--color-background-white);
+}
+
+/* Basic Footer Style */
+footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-secondary);
+    font-size: 0.8rem;
+}
